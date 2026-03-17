@@ -1,0 +1,68 @@
+﻿@* Каталог фильмов с описанием *@
+
+@model IEnumerable<Horror_Cinema.Models.Film>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог Фильмов - Кинотеатр РАССВЕТ</title>
+    <link rel="stylesheet" type="text/css" href="~/CSS/Catalog.css"> 
+</head>
+<body>
+
+    <header>
+        <h1>РАССВЕТ</h1>
+    </header>
+
+    <div class="catalog-container">
+        <h2>Каталог Фильмов</h2>
+
+        <div class="film-grid">
+            @foreach (var film in Model)
+            {
+                <div class="film-card">
+                    @if (film.FilmTitle == "Сияние")
+                    {
+                        <img src="~/Content/siyanie.jpg" class="film-image" />
+                        <div class="film-description">
+                            <h3>Сияние</h3>
+                            <p>Цена: @film.FilmPrice руб.</p>
+                            <p>Фильм рассказывает о Джеке Торренсе, который принимает предложение стать смотрителем зимнего отеля в горах. Вместе с семьей он сталкивается с мистическими силами, пробуждающими его внутренние демоны и ведущими к катастрофическим последствиям.</p>
+                        </div>
+                    }
+                    else if (film.FilmTitle == "Звонок")
+                    {
+                        <img src="~/Content/zvonok.jpg" class="film-image" />
+                        <div class="film-description">
+                            <h3>Звонок</h3>
+                            <p>Цена: @film.FilmPrice руб.</p>
+                            <p>Журналистка расследует таинственное видео, которое приводит к смерти всех, кто его посмотрел. Пытаясь узнать правду, она сталкивается с проклятием и ужасами, связанными с этим видео.</p>
+                        </div>
+                    }
+                    else if (film.FilmTitle == "Заклятие")
+                    {
+                        <img src="~/Content/zaklyatie.jpg" class="film-image" />
+                        <div class="film-description">
+                            <h3>Заклятие</h3>
+                            <p>Цена: @film.FilmPrice руб.</p>
+                            <p>История фокусируется на детективах по паранормальным явлениям Эдварде и Лоррейн Уоррах, которые помогают семье, столкнувшейся с ужасными событиями в их старом доме. </p>
+                        </div>
+                    }
+                    else if (film.FilmTitle == "Астрал")
+                    {
+                        <img src="~/Content/astral.jpg" class="film-image" />
+                        <div class="film-description">
+                            <h3>Астрал</h3>
+                            <p>Цена: @film.FilmPrice руб.</p>
+                            <p>Сюжет разворачивается вокруг семейной пары, которая обнаруживает, что их сына похитила злая сущность из параллельного мира. Чтобы спасти его, они обращаются к паранормальным исследователям, которые раскрывают страшные тайны своего прошлого.</p>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+</body>
+</html>

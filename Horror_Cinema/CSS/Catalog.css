@@ -1,0 +1,58 @@
+﻿body {
+    margin: 0;
+    font-family: 'Cinzel', serif; /* Готический шрифт */
+    background-color: #2c2c2c; /* Темный фон */
+    color: #f2f2f2; /* Светлый текст */
+}
+
+header {
+    background-color: #8B0000; /* Темно-красный фон */
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+    header h1 {
+        margin: 0;
+        font-size: 36px; /* Размер заголовка */
+        color: #fff; /* Белый текст */
+    }
+
+.catalog-container {
+    padding: 20px; /* Внутренний отступ */
+}
+
+.film-grid {
+    display: grid; /* Используем сетку */
+    grid-template-columns: repeat(4, 1fr); /* Четыре столбца */
+    gap: 20px; /* Пробел между карточками */
+}
+
+.film-card {
+    position: relative; /* Относительное позиционирование */
+    overflow: hidden; /* Обрезаем содержимое */
+    border: 2px solid #8B0000; /* Рамка карточки */
+    border-radius: 5px; /* Закругленные края карточки */
+}
+
+.film-image {
+    width: 100%; /* Полная ширина */
+    height: auto; /* Сохранение пропорций */
+}
+
+.film-description {
+    position: absolute; /* Абсолютное позиционирование */
+    bottom: 0; /* Прикрепить к нижней части карточки */
+    left: 0; /* Прикрепить к левому краю */
+    right: 0; /* Прикрепить к правому краю */
+    background: rgba(50, 50, 50, 0.8); /* Темносерый фон с прозрачностью */
+    color: white; /* Цвет текста */
+    padding: 10px; /* Внутренний отступ */
+    opacity: 0; /* Скрыть по умолчанию */
+    transition: opacity 0.3s ease; /* Плавный переход */
+}
+
+/* При наведении на фильм-карточку */
+.film-card:hover .film-description {
+    opacity: 1; /* Показать описание */
+}

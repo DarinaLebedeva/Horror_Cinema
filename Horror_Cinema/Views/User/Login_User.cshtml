@@ -1,0 +1,22 @@
+﻿@* Проверка по базе данных при входе *@
+
+@model Horror_Cinema.Models.Visitor
+
+<h2>Вход в систему</h2>
+
+@using (Html.BeginForm("Login_User", "User", FormMethod.Post))
+{
+    @Html.ValidationSummary(true)
+
+    <div>
+        @Html.LabelFor(m => m.PassportVisitor, "Номер паспорта")
+        @Html.TextBoxFor(m => m.PassportVisitor, new { @placeholder = "Номер паспорта", required = "required" })
+        @Html.ValidationMessage("PassportVisitor")
+    </div>
+    <div>
+        @Html.Label("Пароль")
+        @Html.PasswordFor(m => m.PasswordVisitor, new { @placeholder = "Пароль", required = "required" })
+        @Html.ValidationMessage("PasswordVisitor")
+    </div>
+    <input type="submit" value="Войти" />
+}

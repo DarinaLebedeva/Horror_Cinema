@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36811.4 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Horror_Cinema", "Horror_Cinema\Horror_Cinema.csproj", "{0360CF3E-2330-403E-80C8-5DE68FC6CEAD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0360CF3E-2330-403E-80C8-5DE68FC6CEAD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0360CF3E-2330-403E-80C8-5DE68FC6CEAD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0360CF3E-2330-403E-80C8-5DE68FC6CEAD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0360CF3E-2330-403E-80C8-5DE68FC6CEAD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5D8CA2A7-98A3-4E4F-9C70-0EB02A72B5C3}
+	EndGlobalSection
+EndGlobal

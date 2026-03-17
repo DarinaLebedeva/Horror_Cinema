@@ -1,0 +1,13 @@
+﻿@*@model IEnumerable<Horror_Cinema.Models.Film>
+
+<h2>Buy Tickets</h2>
+<form method="post" action="@Url.Action("Buy_Ticket", "User")">
+    <select name="filmId" required>
+        @foreach (var film in Model)
+        {
+            <option value="@film.FilmTitle">@film.FilmTitle</option>
+        }
+    </select>
+    <input type="number" name="hallNumber" placeholder="Hall Number" required />
+    <button type="submit">Purchase</button>
+</form>*@

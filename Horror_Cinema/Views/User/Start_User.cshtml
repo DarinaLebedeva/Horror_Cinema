@@ -1,0 +1,91 @@
+﻿@*@{
+        ViewBag.Title = "User Dashboard";
+    }
+    <h2>Welcome back!</h2>
+    <a href="@Url.Action("Buy_Ticket", "User")">Buy a Ticket</a>
+    <form method="post" action="@Url.Action("Logout", "User")">
+        <button type="submit">Logout</button>
+    </form>*@
+
+@*@{
+        ViewBag.Title = "Пользователь";
+    }
+    <h2>Добро пожаловать, пользователь</h2>
+    <p>Здесь — пользоват.страница (Start_User).</p>
+    <a href="@Url.Action("Logout", "User")">Выйти</a>*@
+@model Horror_Cinema.Models.Visitor
+@{
+    ViewBag.Title = "Start_User";
+    // ViewBag.Films содержит список сущностей Film
+    var films = (IEnumerable<Horror_Cinema.Models.Film>)(ViewBag.Films ?? new List<Horror_Cinema.Models.Film>());
+}
+<link rel="stylesheet" href="~/CSS/Start_Guest.css" />
+
+<header>
+    <h1>РАССВЕТ — Пользователь</h1>
+</header>
+
+<div class="main-content">
+    <div class="image-container">
+        <img src="~/Content/history.jpg" alt="История кино" class="history-image" />
+    </div>
+
+    <div class="text-container">
+        <h2>Покупка билета</h2>
+        <p>Выберите фильм ниже, узнайте цену и купите билет на сегодня.</p>
+
+        @if (TempData["PurchaseMessage"] != null)
+        {
+            <div class="confirmation">@TempData["PurchaseMessage"]</div>
+        }
+
+        @using (Html.BeginForm("BuyTicket", "User", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <div>
+                <label for="filmSelect">Выберите фильм</label><br />
+                <select id="filmSelect" name="filmTitle" required style="padding:10px;margin-top:5px;border:1px solid #B22222;border-radius:5px;width:80%;">
+                    <option value="">-- Выберите фильм --</option>
+                    @foreach (var f in films)
+                    {
+                        <option value="@f.FilmTitle" data-price="@f.FilmPrice">@f.FilmTitle</option>
+                    }
+                </select>
+            </div>
+
+            <div id="priceBlock" style="margin-top:10px;display:none;">
+                <strong>Цена: </strong><span id="filmPrice" class="price-badge"></span>
+            </div>
+
+            <div style="margin-top:15px;">
+                <button type="submit">Купить билет на сегодня</button>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="buttons-container" style="margin-top:10px;">
+    <a href="@Url.Action("Catalog", "Guest")">Посмотреть каталог фильмов</a>
+    <a href="@Url.Action("Logout", "User")" style="margin-left:10px;">Выйти</a>
+</div>
+
+<script>
+    (function () {
+        var filmSelect = document.getElementById('filmSelect');
+        var priceBlock = document.getElementById('priceBlock');
+        var filmPriceSpan = document.getElementById('filmPrice');
+
+        filmSelect.addEventListener('change', function () {
+            var sel = filmSelect.options[filmSelect.selectedIndex];
+            var price = sel.getAttribute('data-price');
+            if (!price) {
+                priceBlock.style.display = 'none';
+                filmPriceSpan.innerText = '';
+                return;
+            }
+            var priceNum = parseFloat(price);
+            filmPriceSpan.innerText = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB' }).format(priceNum);
+            priceBlock.style.display = 'block';
+        });
+    })();
+</script>

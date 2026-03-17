@@ -1,0 +1,58 @@
+﻿@* Стартовая страница *@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кинотеатр РАССВЕТ</title>
+    <link rel="stylesheet" type="text/css" href="~/CSS/Start_Guest.css">
+
+</head>
+<body>
+
+    <header>
+        <h1>РАССВЕТ</h1>
+    </header>
+
+    <div class="main-content">
+        <div class="image-container">
+            <img src="~/Content/history.jpg" alt="История кино" class="history-image"> 
+        </div>
+        <div class="text-container">
+            <h2>Добро пожаловать в кинотеатр РАССВЕТ!</h2>
+            <h3>История нашего кинотеатра</h3>
+            <p>Кинотеатр "РАССВЕТ" был основан в 1995 году и стал одним из первых мест, где жители нашего города могли насладиться новинками ужастиков кино. С тех пор мы предлагаем разнообразные фильмы ужасов с полным погружением в сюжет!</p>
+            <p>Мы стремимся создать неповторимую атмосферу для наших зрителей, поэтому регулярно обновляем оборудование и заботимся о комфорте наших гостей. Добро пожаловать в мир хорроров с "РАССВЕТ"!</p>
+        </div>
+    </div>
+
+<div class="buttons-container">
+    <a href="@Url.Action("Catalog", "Guest")">Посмотреть каталог фильмов</a>
+
+
+@* Проверка при авторизации админа и пользователя *@
+
+    @model Horror_Cinema.Models.Visitor
+    <p>Форма для авторизации:</p>
+    @using (Html.BeginForm("Login", "Guest", FormMethod.Post))
+    {
+        @Html.ValidationSummary(true)
+
+        <div>
+            @Html.LabelFor(m => m.PassportVisitor, "Номер паспорта")
+            @Html.TextBoxFor(m => m.PassportVisitor, new { @placeholder = "Номер паспорта", required = "required" })
+            @Html.ValidationMessage("PassportVisitor")
+        </div>
+        <div>
+            @Html.Label("Пароль")
+            @Html.PasswordFor(m => m.PasswordVisitor, new { @placeholder = "Пароль", required = "required" })
+            @Html.ValidationMessage("PasswordVisitor")
+        </div>
+        <input type="submit" value="Войти" />
+    }
+    <a href="@Url.Action("Register", "Guest")">Зарегистрироваться</a>
+</div>
+
+</body>
+</html>
